@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI in Banking - CIO Presentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c1a3a 0%, #1a3a6b 100%);
+            color: #f4f4f9;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #4fc3f7;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin: 25px 0 15px;
+            color: #29b6f6;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 20px 0 10px;
+            color: #81d4fa;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #bbdefb;
+            margin-bottom: 30px;
+        }
+        
+        .content-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: rgba(13, 43, 89, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            border-left: 4px solid #29b6f6;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #4fc3f7;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: rgba(13, 43, 89, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .comparison-table th {
+            background-color: rgba(25, 118, 210, 0.7);
+            color: #e3f2fd;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: rgba(30, 70, 130, 0.5);
+        }
+        
+        .use-case-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: rgba(13, 43, 89, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .use-case-table th, .use-case-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .use-case-table th {
+            background-color: rgba(25, 118, 210, 0.7);
+            color: #e3f2fd;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: #80deea;
+            font-weight: 600;
+        }
+        
+        .stat-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background: rgba(13, 43, 89, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            margin: 10px;
+            border-top: 4px solid #29b6f6;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4fc3f7;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #bbdefb;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, rgba(41, 182, 246, 0.2) 0%, rgba(3, 155, 229, 0.2) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border-left: 5px solid #29b6f6;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #bbdefb;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .stat-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-box {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Agentic AI in Banking</h1>
+            <div class="subtitle">Strategic Implementation Guide for CIOs</div>
+        </header>
+        
+        <div class="content-card">
+            <h2>Executive Summary</h2>
+            <p><span class="highlight">Agentic AI</span> represents a paradigm shift in banking technology, moving beyond traditional automation to create autonomous systems capable of reasoning, planning, and executing complex workflows with minimal human intervention.</p>
+            
+            <p>Unlike <span class="highlight">generative AI</span>, which primarily creates content, agentic AI takes purposeful action to achieve specific business outcomes. For banking CIOs, this technology offers unprecedented opportunities to drive <span class="highlight">operational efficiency</span>, enhance <span class="highlight">customer experience</span>, and create <span class="highlight">competitive advantage</span>.</p>
+            
+            <div class="stat-container">
+                <div class="stat-box">
+                    <div class="stat-value">20-60%</div>
+                    <div class="stat-label">Productivity Gains</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">50%</div>
+                    <div class="stat-label">Enterprises by 2027</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">$81B</div>
+                    <div class="stat-label">Market by 2034</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h2>What is Agentic AI?</h2>
+            <p><span class="highlight">Agentic AI</span> refers to autonomous systems that perceive their environment, make decisions, and execute actions to achieve specific goals without constant human guidance.</p>
+            
+            <h3>Core Capabilities:</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-brain"></i> Enhanced Reasoning</div>
+                    <p>Ability to navigate complex problems through logical reasoning and contextual understanding</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-robot"></i> Self-Learning</div>
+                    <p>Learning from previous interactions to improve future performance and customize experiences</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-tools"></i> Tool Utilization</div>
+                    <p>Leveraging external tools and systems to accomplish tasks beyond pure data processing</p>
+                </div>
+            </div>
+            
+            <h3>How Agentic AI Differs from Other AI Approaches</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Capability</th>
+                        <th>Traditional AI</th>
+                        <th>Generative AI</th>
+                        <th>Agentic AI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Primary Function</td>
+                        <td>Pattern recognition</td>
+                        <td>Content creation</td>
+                        <td>Autonomous decision-making</td>
+                    </tr>
+                    <tr>
+                        <td>Workflow Complexity</td>
+                        <td>Single-step tasks</td>
+                        <td>Multi-step generation</td>
+                        <td>End-to-end execution</td>
+                    </tr>
+                    <tr>
+                        <td>Adaptability</td>
+                        <td>Limited to training data</td>
+                        <td>Limited to prompt context</td>
+                        <td>Continuous learning</td>
+                    </tr>
+                    <tr>
+                        <td>Human Involvement</td>
+                        <td>High supervision</td>
+                        <td>Moderate supervision</td>
+                        <td>Minimal supervision</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="content-card">
+            <h2>Key Use Cases in Banking</h2>
+            <p>Agentic AI is transforming multiple banking functions with measurable impact:</p>
+            
+            <table class="use-case-table">
+                <thead>
+                    <tr>
+                        <th>Use Case</th>
+                        <th>Agentic AI Solution</th>
+                        <th>Reported Benefits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Fraud Detection</td>
+                        <td>Multi-agent system that detects, freezes, investigates, and adapts</td>
+                        <td>Real-time response; 30% faster decision-making</td>
+                    </tr>
+                    <tr>
+                        <td>Credit Underwriting</td>
+                        <td>End-to-end processing with dynamic risk assessment</td>
+                        <td>20-60% productivity gains; 30% faster decisions</td>
+                    </tr>
+                    <tr>
+                        <td>KYC/AML Compliance</td>
+                        <td>Automated document processing and watchlist screening</td>
+                        <td>90% reduction in onboarding time; 30% decreased workload</td>
+                    </tr>
+                    <tr>
+                        <td>Customer Advisory</td>
+                        <td>Continuous monitoring and proactive financial guidance</td>
+                        <td>25% higher cross-sell rates; 35% increased engagement</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Real-World Implementations</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-university"></i> JPMorgan Chase</div>
+                    <p>LAW (Legal Agentic Workflows) processes complex legal documents with 92.9% accuracy</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-money-check"></i> Bank of America</div>
+                    <p>Erica handled over 2 billion interactions, rivaling all in-branch and call center activity</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-credit-card"></i> Mastercard</div>
+                    <p>Agent Pay enables trusted AI agents to make secure, AI-driven international transactions</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h2>Implementation Approaches</h2>
+            <p>Banks can pursue three primary approaches to implement agentic AI:</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-layer-group"></i> Smart Overlay</div>
+                    <p>Wrapping AI agents around existing well-defined processes and legacy systems without major overhaul</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-project-diagram"></i> Agentic by Design</div>
+                    <p>Creating new autonomous agentic applications from the ground up for each banking function</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-swatchbook"></i> Process Redesign</div>
+                    <p>Fundamentally reimagining entire processes and workflows to optimize for agentic capabilities</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h2>Challenges and Risk Considerations</h2>
+            <p>Despite its potential, agentic AI introduces significant challenges:</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-user-shield"></i> Trust Deficit</div>
+                    <p>59.7% of professionals believe AI agents should make decisions only within a defined framework</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-database"></i> Data Privacy</div>
+                    <p>Agentic systems require extensive access to sensitive financial and customer data</p>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-cogs"></i> Legacy Integration</div>
+                    <p>Siloed data and outdated mainframe systems impede integration with modern AI frameworks</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="conclusion">
+            <h2>Strategic Recommendations for CIOs</h2>
+            <p>For banking CIOs leading agentic AI initiatives, several strategic imperatives emerge:</p>
+            
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li>Develop a Target Operating Model with five key pillars: strategy, governance, technology, talent, and delivery</li>
+                <li>Establish an Agentic AI Centre of Excellence (CoE) for rigorous governance and stakeholder alignment</li>
+                <li>Prioritize high-impact, lower-risk use cases to demonstrate measurable value</li>
+                <li>Invest in trust-building measures with comprehensive transparency mechanisms</li>
+                <li>Adopt a phased implementation approach starting with smart overlay solutions</li>
+            </ul>
+            
+            <p style="margin-top: 20px; font-style: italic;">The future of banking will be built by organizations that successfully combine autonomous capabilities with human expertise, judgment, and creativity.</p>
+        </div>
+        
+        <footer>
+            <p>Prepared for CIO Discussion • August 2025 • Based on Deloitte Insights and Industry Research</p>
+        </footer>
+    </div>
+</body>
+</html>
